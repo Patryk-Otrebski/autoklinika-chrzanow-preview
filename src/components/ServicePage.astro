@@ -1,0 +1,66 @@
+---
+import QuickQuote from "./QuickQuote.astro";
+import PageHero from "./PageHero.astro";
+import SectionHead from "./SectionHead.astro";
+import { company, type Service } from "../data/site";
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+---
+
+<PageHero kicker={service.tag} title={service.title} lead={service.heroLine} image={service.image} chips={service.chips} />
+
+<section class="section paper">
+  <div class="container service-layout">
+    <div class="stack">
+      <article class="minimal-panel" data-reveal>
+        <h2>W skrócie</h2>
+        <p>{service.intro}</p>
+        <div class="chip-row">
+          {service.chips.map((chip) => <span class="chip">{chip}</span>)}
+        </div>
+      </article>
+
+      <div data-reveal-block>
+        <SectionHead kicker="Zakres" title="Co sprawdzamy?" copy="Bez rozbudowanych opisów na start. Konkretne elementy, które klient może szybko przeskanować." />
+        <div class="bullet-grid">
+          {service.scope.map((item) => <div class="bullet" data-reveal>{item}</div>)}
+        </div>
+      </div>
+
+      <div data-reveal-block>
+        <SectionHead kicker="Objawy" title="Kiedy przyjechać?" />
+        <div class="chip-row" data-reveal>
+          {service.symptoms.map((item) => <span class="chip">{item}</span>)}
+        </div>
+      </div>
+
+      <div data-reveal-block>
+        <SectionHead kicker="FAQ" title="Szybkie odpowiedzi" />
+        <div class="accordion">
+          {service.faq.map(([question, answer]) => (
+            <details data-reveal>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <aside class="sticky">
+      <QuickQuote title="Zapytaj o termin" service={service.tag === "DPF" ? "DPF" : service.title} />
+      <div class="minimal-panel" style="margin-top:14px" data-reveal>
+        <h2 style="font-size:32px">Kontakt</h2>
+        <p>
+          <strong>{company.phone}</strong><br />
+          {company.addressShort}<br />
+          {company.hours}
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>

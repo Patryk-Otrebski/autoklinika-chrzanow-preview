@@ -1,0 +1,17 @@
+---
+interface Props {
+  kicker: string;
+  title: string;
+  copy?: string;
+}
+
+const { kicker, title, copy } = Astro.props;
+---
+
+<div class="section-head" data-reveal>
+  <div>
+    <span class="section-kicker">{kicker}</span>
+    <h2 class="section-title">{title}</h2>
+  </div>
+  {copy && <p class="section-copy">{copy}</p>}
+</div>

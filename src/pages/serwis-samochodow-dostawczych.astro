@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ServicePage from "../components/ServicePage.astro";
+import { services } from "../data/site";
+---
+
+<BaseLayout title="Serwis samochodów dostawczych - AutoKlinika Chrzanów" description="Serwis busów i aut firmowych do 3,2 m wysokości w Chrzanowie." active="services">
+  <ServicePage service={services.vans} />
+</BaseLayout>

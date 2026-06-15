@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ServicePage from "../components/ServicePage.astro";
+import { services } from "../data/site";
+---
+
+<BaseLayout title="DPF / filtr cząstek stałych - AutoKlinika Chrzanów" description="Diagnostyka DPF, czyszczenie i regeneracja filtra cząstek stałych w Chrzanowie." active="dpf">
+  <ServicePage service={services.dpf} />
+</BaseLayout>

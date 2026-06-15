@@ -1,0 +1,113 @@
+---
+import { Phone, Menu, ClipboardList, MapPin, Clock } from "@lucide/astro";
+import { company, nav } from "../data/site";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  active?: string;
+}
+
+const { title, description, active = "" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;760;850;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label={company.name}>
+          <span class="brand-mark">AK</span>
+          <span class="brand-copy">
+            <span class="brand-name">AutoKlinika</span>
+            <span class="brand-place">Chrzanów</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Główna nawigacja">
+          {nav.map((item) => <a class={item.key === active ? "active" : ""} href={item.href}>{item.label}</a>)}
+        </nav>
+
+        <div class="header-actions">
+          <a class="btn btn-ghost desktop-only" href={`tel:${company.phoneHref}`}>
+            <Phone aria-hidden="true" />
+            {company.phone}
+          </a>
+          <a class="btn btn-red desktop-only" href="uzyskaj-wycene.html">
+            <ClipboardList aria-hidden="true" />
+            Wycena
+          </a>
+          <button class="menu-toggle" type="button" aria-label="Otwórz menu" data-menu-toggle>
+            <Menu aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href="index.html">
+              <span class="brand-mark">AK</span>
+              <span class="brand-copy">
+                <span class="brand-name">AutoKlinika</span>
+                <span class="brand-place">Chrzanów</span>
+              </span>
+            </a>
+            <p style="margin-top:16px">Mechanika pojazdowa, wulkanizacja, DPF i auta dostawcze. Minimalna strona v2 pod szybkie decyzje klienta.</p>
+          </div>
+          <div>
+            <h3>Usługi</h3>
+            <ul>
+              <li><a href="mechanika.html">Mechanika</a></li>
+              <li><a href="serwis-opon.html">Serwis opon</a></li>
+              <li><a href="dpf.html">DPF</a></li>
+              <li><a href="serwis-samochodow-dostawczych.html">Dostawcze</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Kontakt</h3>
+            <ul>
+              <li><a href={`tel:${company.phoneHref}`}>{company.phone}</a></li>
+              <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+              <li>{company.addressShort}</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Godziny</h3>
+            <ul>
+              <li><Clock size={15} style="vertical-align:-2px" /> pon.-pt. 6:00-17:00</li>
+              <li>sobota 9:00-13:00</li>
+              <li><MapPin size={15} style="vertical-align:-2px" /> dawna kopalnia Matylda</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">© 2026 AutoKlinika Chrzanów. Prototyp demonstracyjny.</div>
+      </div>
+    </footer>
+
+    <a class="btn btn-red mobile-call" href={`tel:${company.phoneHref}`}>
+      <Phone aria-hidden="true" />
+      Zadzwoń teraz: {company.phone}
+    </a>
+
+    <script>
+      import "../scripts/experience";
+    </script>
+  </body>
+</html>

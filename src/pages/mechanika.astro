@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ServicePage from "../components/ServicePage.astro";
+import { services } from "../data/site";
+---
+
+<BaseLayout title="Mechanika - AutoKlinika Chrzanów" description="Mechanika pojazdowa w Chrzanowie: serwis okresowy, hamulce, zawieszenie, rozrządy i diagnostyka." active="mechanika">
+  <ServicePage service={services.mechanika} />
+</BaseLayout>

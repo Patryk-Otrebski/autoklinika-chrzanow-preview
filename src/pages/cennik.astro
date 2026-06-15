@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHead from "../components/SectionHead.astro";
+import QuickQuote from "../components/QuickQuote.astro";
+import { images } from "../data/site";
+
+const tyres = [
+  ["Wymiana kompletu kół 15-16 cali", "od 120 zł"],
+  ["Wymiana kompletu kół 17-18 cali", "od 150 zł"],
+  ["SUV / dostawczy", "od 200 zł"],
+  ["Naprawa przebicia", "od 60 zł"],
+  ["TPMS", "od 60 zł"],
+  ["Przechowalnia - sezon", "od 120 zł"]
+];
+
+const mechanic = [
+  ["Diagnostyka komputerowa", "od 120 zł"],
+  ["Serwis olejowy", "od 100 zł + części"],
+  ["Geometria 3D", "od 160 zł"],
+  ["Hamulce - oś", "od 180 zł + części"],
+  ["Diagnostyka DPF", "od 150 zł"],
+  ["Większa naprawa", "po oględzinach"]
+];
+---
+
+<BaseLayout title="Cennik - AutoKlinika Chrzanów" description="Orientacyjny cennik usług AutoKlinika Chrzanów." active="pricing">
+  <PageHero kicker="Cennik" title="Ceny orientacyjne. Decyzja po aucie." lead="Cennik ma pomóc w pierwszej decyzji, nie udawać wyceny bez sprawdzenia samochodu." image={images.balance} chips={["wulkanizacja", "mechanika", "diagnostyka", "DPF"]} />
+  <section class="section paper">
+    <div class="container">
+      <SectionHead kicker="Cennik" title="Krótko i czytelnie" copy="Finalny koszt zależy od modelu, rozmiaru kół, części i zakresu prac." />
+      <div class="price-grid">
+        <article class="price-card" data-reveal>
+          <h2>Wulkanizacja</h2>
+          {tyres.map(([name, price]) => <div class="price-row"><span>{name}</span><b>{price}</b></div>)}
+        </article>
+        <article class="price-card" data-reveal>
+          <h2>Mechanika</h2>
+          {mechanic.map(([name, price]) => <div class="price-row"><span>{name}</span><b>{price}</b></div>)}
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split">
+      <div class="minimal-panel dark" data-reveal>
+        <h2>Nie ma Twojej usługi?</h2>
+        <p>Podaj auto, silnik i objawy. W odpowiedzi najpierw dostaniesz kierunek działania, a nie przypadkową cenę.</p>
+      </div>
+      <QuickQuote title="Zapytaj o koszt" />
+    </div>
+  </section>
+</BaseLayout>

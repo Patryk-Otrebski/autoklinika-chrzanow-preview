@@ -1,0 +1,62 @@
+---
+import { Send } from "@lucide/astro";
+
+interface Props {
+  title?: string;
+  compact?: boolean;
+  service?: string;
+}
+
+const { title = "Szybka wycena", compact = false, service = "" } = Astro.props;
+const id = `quote-${Math.random().toString(36).slice(2, 9)}`;
+const services = ["Mechanika", "Serwis opon", "Przechowalnia opon", "Serwis dostawczy", "DPF", "Inne"];
+---
+
+<article class="quote-card" data-reveal>
+  <div class="quote-head">
+    <h2>{title}</h2>
+    <p>{compact ? "Zostaw numer. Resztę ustalimy telefonicznie." : "Marka, model, objaw i numer telefonu wystarczą na start."}</p>
+  </div>
+  <form class="form" data-form>
+    <div class="form-status" data-form-status>Formularz demo. W gotowym wdrożeniu zgłoszenie trafi do warsztatu.</div>
+    <div class="field-grid">
+      <div class="field">
+        <label for={`${id}-name`}>Imię</label>
+        <input id={`${id}-name`} name="name" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for={`${id}-phone`}>Telefon</label>
+        <input id={`${id}-phone`} name="phone" autocomplete="tel" required />
+      </div>
+    </div>
+    {!compact && (
+      <>
+        <div class="field-grid">
+          <div class="field">
+            <label for={`${id}-car`}>Auto</label>
+            <input id={`${id}-car`} name="car" placeholder="np. VW Passat 2.0 TDI" />
+          </div>
+          <div class="field">
+            <label for={`${id}-service`}>Temat</label>
+            <select id={`${id}-service`} name="service">
+              <option value="">Wybierz</option>
+              {services.map((item) => <option value={item} selected={item === service}>{item}</option>)}
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for={`${id}-message`}>Co się dzieje?</label>
+          <textarea id={`${id}-message`} name="message" placeholder="Kontrolka, stuki, spadek mocy, ubytek ciśnienia, termin..." />
+        </div>
+      </>
+    )}
+    <div class="checkbox">
+      <input id={`${id}-consent`} type="checkbox" required />
+      <label for={`${id}-consent`}>Zgoda na kontakt w celu obsługi zapytania.</label>
+    </div>
+    <button class="btn btn-red" type="submit">
+      <Send aria-hidden="true" />
+      Wyślij zapytanie
+    </button>
+  </form>
+</article>

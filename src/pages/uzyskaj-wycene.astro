@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import QuickQuote from "../components/QuickQuote.astro";
+import { company, images } from "../data/site";
+---
+
+<BaseLayout title="Uzyskaj wycenę - AutoKlinika Chrzanów" description="Formularz szybkiej wyceny naprawy w AutoKlinika Chrzanów." active="quote">
+  <PageHero kicker="Wycena" title="Opisz objaw. Oddzwonimy." lead="Nie musisz pisać długiego opisu. Najważniejsze: auto, silnik, kontrolki i co czujesz podczas jazdy." image={images.seat} chips={["mechanika", "opony", "DPF", "dostawcze"]} />
+  <section class="section paper">
+    <div class="container split">
+      <QuickQuote title="Formularz wyceny" />
+      <div class="stack">
+        <div class="minimal-panel" data-reveal>
+          <h2>Co podać?</h2>
+          <p>Markę, model, rocznik, silnik, przebieg, objawy, kontrolki i kiedy problem występuje.</p>
+        </div>
+        <div class="minimal-panel" data-reveal>
+          <h2>Pilne?</h2>
+          <p>Zadzwoń od razu: <a href={`tel:${company.phoneHref}`}><strong>{company.phone}</strong></a>. Formularz jest dobry do spraw spokojniejszych.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

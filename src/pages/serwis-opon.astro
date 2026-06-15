@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ServicePage from "../components/ServicePage.astro";
+import { services } from "../data/site";
+---
+
+<BaseLayout title="Serwis opon - AutoKlinika Chrzanów" description="Serwis opon i wulkanizacja w Chrzanowie: wymiana, wyważanie, naprawa przebić i TPMS." active="tyres">
+  <ServicePage service={services.tyres} />
+</BaseLayout>

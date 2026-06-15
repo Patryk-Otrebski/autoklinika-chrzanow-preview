@@ -1,0 +1,29 @@
+---
+interface Props {
+  kicker: string;
+  title: string;
+  lead: string;
+  image: string;
+  chips?: string[];
+}
+
+const { kicker, title, lead, image, chips = [] } = Astro.props;
+---
+
+<section class="page-hero">
+  <img src={image} alt="" />
+  <div class="container page-hero-content">
+    <div class="breadcrumbs" data-reveal>
+      <a href="index.html">Start</a>
+      <span>/</span>
+      <span>{kicker}</span>
+    </div>
+    <h1 data-reveal>{title}</h1>
+    <p data-reveal>{lead}</p>
+    {chips.length > 0 && (
+      <div class="chip-row" data-reveal>
+        {chips.slice(0, 6).map((chip) => <span class="chip">{chip}</span>)}
+      </div>
+    )}
+  </div>
+</section>

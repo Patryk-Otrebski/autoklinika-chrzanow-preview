@@ -1,19 +1,31 @@
-# AutoKlinika Chrzanów - prototyp strony
+# AutoKlinika Chrzanów - preview v2
 
-Statyczny, wielopodstronowy szkic strony warsztatu samochodowego.
+Nowoczesny, minimalistyczny prototyp wielopodstronowej strony warsztatu samochodowego.
 
-## Podstrony
+Stack:
 
-- `index.html`
-- `uslugi.html`
-- `mechanika.html`
-- `serwis-opon.html`
-- `przechowalnia-opon.html`
-- `serwis-samochodow-dostawczych.html`
-- `dpf.html`
-- `cennik.html`
-- `galeria.html`
-- `kontakt.html`
-- `uzyskaj-wycene.html`
+- Astro
+- TypeScript
+- GSAP + ScrollTrigger
+- Lenis
+- @lucide/astro
+- custom CSS design system
 
-Treści bazują na obecnej stronie `https://www.klinika.auto.pl/` i są rozbudowane jako teksty demo. Zdjęcia w prototypie odwołują się do publicznych zasobów z obecnej galerii AutoKliniki.
+## Praca lokalna
+
+```bash
+npm install
+npm run dev
+```
+
+## Build pod GitHub Pages
+
+```bash
+npm run build
+```
+
+Build trafia do `docs/`, bo GitHub Pages jest skonfigurowane na publikację z gałęzi `main` i katalogu `/docs`.
+
+Publiczny URL:
+
+`https://patryk-otrebski.github.io/autoklinika-chrzanow-preview/`

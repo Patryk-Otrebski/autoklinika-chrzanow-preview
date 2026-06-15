@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ServicePage from "../components/ServicePage.astro";
+import { services } from "../data/site";
+---
+
+<BaseLayout title="Przechowalnia opon - AutoKlinika Chrzanów" description="Przechowalnia opon i kół w AutoKlinika Chrzanów." active="services">
+  <ServicePage service={services.storage} />
+</BaseLayout>

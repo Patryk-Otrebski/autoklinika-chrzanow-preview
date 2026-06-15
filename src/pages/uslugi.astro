@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHead from "../components/SectionHead.astro";
+import ServiceCards from "../components/ServiceCards.astro";
+import QuickQuote from "../components/QuickQuote.astro";
+import { images } from "../data/site";
+---
+
+<BaseLayout title="Usługi - AutoKlinika Chrzanów" description="Mechanika, opony, DPF, przechowalnia i auta dostawcze w AutoKlinika Chrzanów." active="services">
+  <PageHero kicker="Usługi" title="Jedna decyzja: co dzieje się z autem?" lead="Zamiast ściany tekstu: wybierz obszar, sprawdź objawy i wyślij krótkie zapytanie." image={images.seat} chips={["mechanika", "opony", "DPF", "dostawcze", "przechowalnia"]} />
+  <section class="section paper">
+    <div class="container">
+      <SectionHead kicker="Struktura" title="Podstrony zostają. Treść jest krótsza." copy="Każda usługa ma własny widok, ale główne informacje są skanowalne w kilkanaście sekund." />
+      <ServiceCards />
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split">
+      <div class="minimal-panel dark" data-reveal>
+        <h2>Dlaczego taka struktura?</h2>
+        <p>Warsztat lokalny potrzebuje SEO i klikalnych podstron, ale użytkownik chce szybko wiedzieć: czy robicie mój problem, gdzie jesteście, kiedy można zadzwonić i jak dostać wycenę.</p>
+      </div>
+      <QuickQuote title="Nie wiesz, co wybrać?" />
+    </div>
+  </section>
+</BaseLayout>
