@@ -7,7 +7,7 @@ import { company, images } from "../data/site";
 ---
 
 <BaseLayout title="Kontakt - AutoKlinika Chrzanów" description="Kontakt, adres i godziny otwarcia AutoKlinika Chrzanów." active="contact">
-  <PageHero kicker="Kontakt" title="Zadzwoń. Najszybciej." lead="Telefon jest najlepszy, gdy auto ma objaw, świeci kontrolka albo chcesz złapać termin." image={images.hero} chips={[company.phone, company.addressShort, "pon.-pt. 6:00-17:00"]} />
+  <PageHero kicker="Kontakt" title="Masz objaw? Zadzwoń, zanim stanie się awarią." lead="Opisz krótko, co dzieje się z autem. Powiemy, kiedy podjechać i od czego zaczniemy diagnostykę." image={images.hero} chips={[company.phone, company.addressShort, "pon.-pt. 6:00-17:00"]} />
   <section class="section paper">
     <div class="container">
       <SectionHead kicker="Dane" title="Wszystko, czego trzeba" />
@@ -16,7 +16,7 @@ import { company, images } from "../data/site";
           <div class="contact-item" data-reveal><small>Telefon</small><a href={`tel:${company.phoneHref}`}>{company.phone}</a></div>
           <div class="contact-item" data-reveal><small>Email</small><a href={`mailto:${company.email}`}>{company.email}</a></div>
           <div class="contact-item" data-reveal><small>Adres</small>{company.address}<br />{company.addressNote}</div>
-          <div class="contact-item" data-reveal><small>Godziny</small>Pon.-pt. 6:00-17:00<br />Sobota 9:00-13:00</div>
+          <div class="contact-item" data-reveal><small>Godziny</small>Pon.–pt. 6:00–17:00<br />Sobota 9:00–13:00<br /><span style="font-size:13px;color:var(--ink-muted)">{company.hoursNote}</span></div>
         </div>
         <QuickQuote title="Napisz krótko" />
       </div>

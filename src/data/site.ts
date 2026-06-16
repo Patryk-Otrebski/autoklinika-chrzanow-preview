@@ -1,32 +1,37 @@
 export const company = {
   name: "AutoKlinika Chrzanów",
   shortName: "AutoKlinika",
+  tagline: "Klinika dla Twojego samochodu",
   phone: "575 553 222",
   phoneHref: "+48575553222",
   email: "autoklinika.chrzanow@gmail.com",
   address: "ul. Śląska 64A, 32-500 Chrzanów",
   addressShort: "Chrzanów, ul. Śląska 64A",
   addressNote: "teren dawnej kopalni Matylda, 100 m za szlabanem",
-  hours: "pon.-pt. 6:00-17:00, sobota 9:00-13:00",
-  rating: "4.8",
-  reviews: "170 opinii Google"
+  hours: "pon.–pt. 6:00–17:00, sobota 9:00–13:00",
+  hoursNote: "W niektóre dni jesteśmy czynni dłużej — zadzwoń, aby sprawdzić."
 };
 
+// Zdjęcia lokalne w public/img (darmowe, Pexels). Ścieżka uwzględnia base z astro.config.
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const img = (file: string) => `${base}/img/${file}`;
+
 export const images = {
-  hero: "https://www.klinika.auto.pl/wp-content/uploads/2026/01/Volkwagen.png.webp",
-  bmw: "https://www.klinika.auto.pl/wp-content/uploads/cache/2026/02/IMG_20260210_091858/2834583322.png",
-  geometry: "https://www.klinika.auto.pl/wp-content/uploads/cache/2026/02/IMG_20260127_102357-scaled/1346556516.jpg",
-  smoke: "https://www.klinika.auto.pl/wp-content/uploads/cache/2026/02/IMG20260129141918-scaled/1985342717.jpg",
-  van: "https://www.klinika.auto.pl/wp-content/uploads/cache/2026/02/IMG_20260210_091808/2958967441.png",
-  tpms: "https://www.klinika.auto.pl/wp-content/uploads/cache/2026/02/IMG20260107144744-scaled/1972328865.jpg",
-  brakes: "https://www.klinika.auto.pl/wp-content/uploads/cache/2026/02/IMG20251230101328-scaled/2125434143.jpg",
-  seat: "https://www.klinika.auto.pl/wp-content/uploads/cache/2026/02/IMG20260210100615-scaled/1499299694.jpg",
-  balance: "https://www.klinika.auto.pl/wp-content/uploads/cache/2026/02/FB_IMG_1770737042913/500707821.jpg",
-  iveco: "https://www.klinika.auto.pl/wp-content/uploads/cache/2026/02/IMG_20260210_091631/1137880566.png",
-  clutch: "https://www.klinika.auto.pl/wp-content/uploads/cache/2026/02/IMG20260115185229-scaled/885135906.jpg",
-  waterPump: "https://www.klinika.auto.pl/wp-content/uploads/cache/2026/02/Zrzut-ekranu-2026-01-15-103014/4024529317.png",
-  wheelDamage: "https://www.klinika.auto.pl/wp-content/uploads/cache/2026/02/FB_IMG_1770737006454/4011318070.jpg",
-  engine: "https://www.klinika.auto.pl/wp-content/uploads/cache/2026/02/FB_IMG_1770737016483/325272310.jpg"
+  hero: img("hero-vw.webp"),
+  bmw: img("diagnostics.jpg"),
+  geometry: img("geometry.jpg"),
+  smoke: img("exhaust.jpg"),
+  van: img("van.jpg"),
+  tpms: img("wheel.jpg"),
+  tires: img("tires-stack.jpg"),
+  brakes: img("engine-repair.jpg"),
+  seat: img("engine-bay.jpg"),
+  balance: img("tire-change.jpg"),
+  iveco: img("workshop.jpg"),
+  clutch: img("parts.jpg"),
+  waterPump: img("hood.jpg"),
+  wheelDamage: img("flat-tire.jpg"),
+  engine: img("mechanic.jpg")
 };
 
 export const nav = [
@@ -65,54 +70,56 @@ export const services: Record<ServiceKey, Service> = {
     key: "mechanika",
     navKey: "mechanika",
     title: "Mechanika pojazdowa",
-    short: "Serwis okresowy, hamulce, zawieszenie, rozrządy i diagnostyka.",
+    short: "Serwis eksploatacyjny, hamulce, zawieszenie, rozrządy i diagnostyka komputerowa.",
     href: "mechanika.html",
     image: images.bmw,
     stat: "fast-fit",
-    tag: "Naprawy bieżące",
-    heroLine: "Diagnoza przed wymianą części.",
-    intro: "Przyjeżdżasz z objawem, my sprawdzamy przyczynę i dopiero wtedy uzgadniamy zakres naprawy.",
-    chips: ["olej i filtry", "hamulce", "zawieszenie", "rozrząd", "diagnostyka"],
+    tag: "Mechanika",
+    heroLine: "Najpierw trafna diagnoza, potem naprawa.",
+    intro: "Pracujemy w trybie fast-fit — stanowiska dostępne niemal od ręki, a doświadczenie zdobyte przy obsłudze flot pozwala nam szybko postawić trafną diagnozę. Wykonujemy naprawy w sposób profesjonalny i bezpieczny.",
+    chips: ["oleje i filtry", "hamulce", "zawieszenie", "rozrząd", "geometria 3D", "diagnostyka"],
     scope: [
-      "serwis olejowy i eksploatacyjny",
-      "klocki, tarcze, zaciski i przewody hamulcowe",
-      "wahacze, tuleje, amortyzatory i łożyska",
-      "paski, łańcuchy rozrządu, rolki i pompy wody",
-      "odczyt błędów i analiza parametrów pracy"
+      "serwis eksploatacyjny — wymiana olejów, filtrów i płynów",
+      "układ hamulcowy — klocki, tarcze, przewody, ABS",
+      "zawieszenie — amortyzatory, sprężyny, wahacze",
+      "układ kierowniczy — drążki i przekładnie",
+      "wymiana rozrządu — paski, łańcuchy, rolki, pompa wody",
+      "diagnostyka komputerowa — odczyt błędów i analiza systemów"
     ],
-    symptoms: ["stuki na nierównościach", "piski przy hamowaniu", "check engine", "ściąganie auta", "wycieki pod autem"],
-    benefits: ["mniej zgadywania", "jasny zakres przed naprawą", "krótszy postój auta"],
+    symptoms: ["stuki na nierównościach", "piski przy hamowaniu", "kontrolka check engine", "ściąganie auta", "wycieki pod autem", "drgania kierownicy"],
+    benefits: ["trafna diagnoza zamiast wymiany w ciemno", "jasny zakres przed naprawą", "krótkie terminy, fast-fit"],
     faq: [
-      ["Czy muszę znać przyczynę usterki?", "Nie. Wystarczy opis objawów, a diagnostyka wskaże kierunek naprawy."],
-      ["Czy robicie geometrię po zawieszeniu?", "Tak, warsztat posiada urządzenie do geometrii 3D."],
-      ["Czy można umówić konkretną godzinę?", "Tak. Najszybciej telefonicznie pod numerem 575 553 222."]
+      ["Czy muszę znać przyczynę usterki?", "Nie. Wystarczy, że opiszesz objaw — kontrolkę, dźwięk lub zachowanie auta. Diagnostyka wskaże przyczynę."],
+      ["Robicie geometrię po naprawie zawieszenia?", "Tak. Wykonujemy pomiar geometrii 3D, co ma sens po wymianie elementów zawieszenia i układu kierowniczego."],
+      ["Jak szybko mogę dostać termin?", "Pracujemy w trybie fast-fit, stanowiska są dostępne niemal od ręki. Najszybciej ustalisz termin telefonicznie: 575 553 222."]
     ]
   },
   tyres: {
     key: "tyres",
     navKey: "tyres",
-    title: "Serwis opon / wulkanizacja",
-    short: "Wymiana opon, wyważanie, naprawa przebić, zawory i TPMS.",
+    title: "Serwis opon i wulkanizacja",
+    short: "Wymiana i wyważanie kół, naprawa przebić, zawory i obsługa czujników TPMS.",
     href: "serwis-opon.html",
     image: images.balance,
-    stat: "bez kolejek",
+    stat: "od ręki",
     tag: "Opony",
-    heroLine: "Koła wyważone. Ciśnienie sprawdzone. Auto gotowe.",
-    intro: "Szybka obsługa ogumienia z kontrolą stanu opon, felg, zaworów i czujników ciśnienia.",
-    chips: ["wymiana opon", "wyważanie", "naprawa przebić", "TPMS", "zawory"],
+    heroLine: "Koła wyważone, ciśnienie sprawdzone, auto gotowe na trasę.",
+    intro: "Pełna wulkanizacja i serwis ogumienia — od sezonowej wymiany, przez wyważanie, po naprawę przebić. Przy okazji sprawdzamy stan opon, felg, zaworów i czujników ciśnienia.",
+    chips: ["wymiana opon", "wyważanie", "naprawa przebić", "TPMS", "zawory", "przechowalnia"],
     scope: [
       "wymiana opon i kompletnych kół",
       "wyważanie kół stalowych i aluminiowych",
-      "naprawa ubytku ciśnienia i przebić",
+      "naprawa przebić i ubytków ciśnienia",
       "wymiana zaworów",
-      "obsługa i programowanie czujników TPMS"
+      "obsługa i programowanie czujników TPMS",
+      "sezonowa przechowalnia opon"
     ],
     symptoms: ["ucieka powietrze", "bije kierownica", "kontrolka TPMS", "nierówny bieżnik", "auto pływa w zakrętach"],
-    benefits: ["szybka sezonowa wymiana", "kontrola bezpieczeństwa", "możliwość połączenia z geometrią"],
+    benefits: ["szybka wymiana sezonowa", "kontrola bezpieczeństwa kół", "łączymy z geometrią 3D"],
     faq: [
-      ["Czy naprawiacie przebite opony?", "Tak, jeśli miejsce uszkodzenia i stan opony pozwalają na bezpieczną naprawę."],
-      ["Czy obsługujecie TPMS?", "Tak, warsztat obsługuje i programuje czujniki ciśnienia w kołach."],
-      ["Czy trzeba umawiać wymianę?", "Tak, szczególnie w sezonie. Telefon skraca czas oczekiwania."]
+      ["Naprawiacie przebite opony?", "Tak, jeśli miejsce uszkodzenia i stan opony pozwalają na bezpieczną naprawę. W innym wypadku doradzimy wymianę."],
+      ["Obsługujecie czujniki TPMS?", "Tak — obsługujemy i programujemy czujniki ciśnienia w kołach."],
+      ["Trzeba umawiać wymianę opon?", "W sezonie warto — telefon skraca czas oczekiwania. Poza szczytem przyjmujemy często od ręki."]
     ]
   },
   storage: {
@@ -121,95 +128,108 @@ export const services: Record<ServiceKey, Service> = {
     title: "Przechowalnia opon",
     short: "Zostaw komplet w warsztacie i wróć tylko na kolejną wymianę.",
     href: "przechowalnia-opon.html",
-    image: images.tpms,
+    image: images.tires,
     stat: "sezon",
     tag: "Przechowanie",
     heroLine: "Bez wożenia kół. Bez zajętego garażu.",
-    intro: "Komplet opon lub kół zostaje opisany, przechowany i gotowy do montażu przy kolejnej wizycie.",
+    intro: "Twój komplet opon lub kół opisujemy, przechowujemy w odpowiednich warunkach i przygotowujemy do montażu na kolejny sezon. Ty przyjeżdżasz tylko na wymianę.",
     chips: ["komplet kół", "same opony", "opis zestawu", "kontrola stanu"],
     scope: [
       "przyjęcie i opis kompletu",
       "kontrola bieżnika i uszkodzeń",
-      "sezonowe przechowanie",
+      "sezonowe przechowanie w odpowiednich warunkach",
       "przygotowanie kompletu do montażu",
       "połączenie z wyważaniem i wymianą"
     ],
-    symptoms: ["brak miejsca", "brudny bagażnik", "kilka aut w rodzinie", "sezonowe kolejki"],
-    benefits: ["mniej logistyki", "komplet zawsze na miejscu", "łatwiejsze planowanie sezonu"],
+    symptoms: ["brak miejsca w garażu", "brudny bagażnik", "kilka aut w rodzinie", "kolejki na początku sezonu"],
+    benefits: ["mniej logistyki przy zmianie sezonu", "komplet zawsze pod ręką", "łatwiejsze planowanie wymiany"],
     faq: [
-      ["Czy można przechować same opony?", "Tak, szczegóły zależą od rozmiaru i dostępności miejsca."],
-      ["Czy komplet jest opisany?", "Tak, komplet jest przypisywany do klienta i auta."],
-      ["Czy sprawdzacie stan opon?", "Tak, przy wymianie można ocenić bieżnik, wiek i uszkodzenia."]
+      ["Można przechować same opony bez felg?", "Tak. Szczegóły i koszt zależą od rozmiaru oraz dostępności miejsca."],
+      ["Skąd wiadomo, że to mój komplet?", "Każdy zestaw opisujemy i przypisujemy do klienta oraz auta."],
+      ["Sprawdzacie stan opon przed sezonem?", "Tak — przy wymianie oceniamy bieżnik, wiek i ewentualne uszkodzenia."]
     ]
   },
   vans: {
     key: "vans",
     navKey: "services",
-    title: "Serwis samochodów dostawczych",
-    short: "Busy i auta firmowe do 3,2 m wysokości.",
+    title: "Serwis pojazdów dostawczych",
+    short: "Busy i auta firmowe do 3,2 m wysokości — z doświadczeniem przy flotach.",
     href: "serwis-samochodow-dostawczych.html",
     image: images.van,
     stat: "do 3,2 m",
     tag: "Dostawcze",
     heroLine: "Mniej postoju. Więcej pracy auta.",
-    intro: "Obsługa aut dostawczych, które codziennie pracują i muszą szybko wrócić na trasę.",
-    chips: ["busy", "hamulce", "zawieszenie", "diagnostyka", "opony"],
+    intro: "Obsługujemy pojazdy dostawcze do 3,2 m wysokości. Doświadczenie zdobyte przy naprawach flot pozwala nam sprawnie wrócić Twoje auto na trasę — bo busa, który stoi, nie zarabia.",
+    chips: ["busy do 3,2 m", "hamulce", "zawieszenie", "diagnostyka", "opony", "floty"],
     scope: [
       "serwis okresowy aut dostawczych",
-      "hamulce pod obciążeniem",
+      "układ hamulcowy pod obciążeniem",
       "zawieszenie i układ napędowy",
       "diagnostyka komputerowa",
-      "wymiana i naprawa opon"
+      "wymiana i naprawa opon dostawczych",
+      "obsługa serwisowa flot"
     ],
-    symptoms: ["dłuższe hamowanie", "stuki przy obciążeniu", "wibracje", "spadek mocy", "auto stoi zamiast pracować"],
-    benefits: ["wjazd do 3,2 m", "zakres pod auta firmowe", "jedno miejsce na mechanikę i opony"],
+    symptoms: ["dłuższa droga hamowania", "stuki przy obciążeniu", "wibracje", "spadek mocy", "auto stoi zamiast pracować"],
+    benefits: ["wjazd pojazdów do 3,2 m", "doświadczenie z flotami", "mechanika i opony w jednym miejscu"],
     faq: [
-      ["Czy obsługujecie wysokie busy?", "Tak, do maksymalnej wysokości około 3,2 m."],
-      ["Czy można ustalić termin pod flotę?", "Tak. Przy autach firmowych najlepiej zarezerwować termin telefonicznie."],
-      ["Czy robicie diagnostykę Iveco?", "Tak, warsztat wykonuje diagnostykę i serwis pojazdów dostawczych."]
+      ["Jak wysoki bus przyjmiecie?", "Obsługujemy pojazdy do maksymalnej wysokości 3,2 m."],
+      ["Obsługujecie auta firmowe i floty?", "Tak. Mamy doświadczenie przy naprawach flot — termin pod auta firmowe najlepiej ustalić telefonicznie."],
+      ["Robicie też opony do dostawczych?", "Tak — wymiana, wyważanie i naprawa opon dostawczych są na miejscu."]
     ]
   },
   dpf: {
     key: "dpf",
     navKey: "dpf",
-    title: "DPF / filtr cząstek stałych",
-    short: "Diagnostyka DPF, czyszczenie, regeneracja i kontrola przyczyny zapychania.",
+    title: "DPF — filtr cząstek stałych",
+    short: "Diagnostyka, czyszczenie i regeneracja DPF oraz znalezienie przyczyny zapychania.",
     href: "dpf.html",
     image: images.smoke,
     stat: "diagnoza",
     tag: "DPF",
-    heroLine: "Kontrolka DPF to objaw. Trzeba znaleźć przyczynę.",
-    intro: "Sprawdzamy zapełnienie filtra, różnicę ciśnień, temperatury i błędy zanim zaproponujemy czyszczenie lub regenerację.",
+    heroLine: "Kontrolka DPF to objaw. My szukamy przyczyny.",
+    intro: "Świecący filtr cząstek stałych to najczęściej skutek, nie przyczyna. Zanim cokolwiek zaproponujemy, sprawdzamy zapełnienie filtra, różnicę ciśnień, temperatury i błędy — a potem dobieramy czyszczenie lub regenerację i eliminujemy źródło problemu.",
     chips: ["kontrolka DPF", "spadek mocy", "częste wypalanie", "większe spalanie", "tryb awaryjny"],
     scope: [
       "diagnostyka poziomu zapełnienia DPF",
       "kontrola czujników ciśnienia i temperatury",
-      "analiza warunków wypalania",
+      "analiza warunków i przebiegu wypalania",
       "czyszczenie lub regeneracja filtra",
-      "weryfikacja EGR, dolotu, wtrysków i przyczyny sadzy"
+      "weryfikacja EGR, dolotu i wtrysków jako przyczyny sadzy",
+      "kontrola parametrów po wykonanej usłudze"
     ],
-    symptoms: ["kontrolka DPF", "check engine", "spadek mocy", "częste wypalanie", "większe spalanie", "wentylator po zgaszeniu"],
-    benefits: ["diagnoza przed decyzją", "mniejsze ryzyko drogiej wymiany", "kontrola parametrów po usłudze"],
+    symptoms: ["kontrolka DPF", "check engine", "spadek mocy", "częste wypalanie", "większe spalanie", "wentylator pracuje po zgaszeniu"],
+    benefits: ["diagnoza przed decyzją o kosztach", "mniejsze ryzyko drogiej wymiany filtra", "kontrola parametrów po usłudze"],
     faq: [
-      ["Kiedy przyjechać z DPF?", "Gdy pojawia się kontrolka, spadek mocy, częste wypalanie, większe spalanie albo tryb awaryjny."],
-      ["Czy samo czyszczenie wystarczy?", "Nie zawsze. Jeśli przyczyna leży w EGR, dolocie lub wtryskach, problem wróci."],
-      ["Czy można jeździć z kontrolką DPF?", "Krótko i ostrożnie, ale nie warto odkładać diagnostyki."],
-      ["Czy usuwacie DPF?", "Strona promuje diagnostykę, czyszczenie i regenerację, nie usuwanie elementów układu emisji."]
+      ["Kiedy przyjechać z DPF?", "Gdy pojawia się kontrolka, spadek mocy, częste wypalanie, większe spalanie albo auto wpada w tryb awaryjny."],
+      ["Samo czyszczenie wystarczy?", "Nie zawsze. Jeśli przyczyna leży w EGR, dolocie lub wtryskach, problem wróci — dlatego najpierw szukamy źródła."],
+      ["Można jeździć z kontrolką DPF?", "Krótko i ostrożnie, ale nie warto zwlekać — zignorowany problem zwykle podnosi koszt naprawy."],
+      ["Usuwacie DPF?", "Zajmujemy się diagnostyką, czyszczeniem i regeneracją filtra — nie usuwaniem elementów układu oczyszczania spalin."]
     ]
   }
 };
 
+export type Extra = { title: string; desc: string };
+
+export const extras: Extra[] = [
+  { title: "Geometria 3D", desc: "Pomiar i ustawienie geometrii zawieszenia na sprzęcie 3D." },
+  { title: "Diagnostyka komputerowa", desc: "Odczyt błędów i analiza systemów sterowania pojazdu." },
+  { title: "Klimatyzacja R134a", desc: "Serwis i napełnianie układu klimatyzacji czynnikiem R134a." },
+  { title: "Ozonowanie wnętrza", desc: "Dezynfekcja i usuwanie zapachów urządzeniem TEXA." },
+  { title: "Haki holownicze", desc: "Dobór i montaż haków holowniczych." },
+  { title: "Wypożyczalnia przyczep", desc: "Przyczepy towarowe z plandeką oraz odkryte." }
+];
+
 export const gallery = [
-  [images.bmw, "BMW na kanale"],
+  [images.bmw, "Diagnostyka silnika"],
   [images.geometry, "Geometria 3D"],
-  [images.smoke, "Test szczelności dolotu"],
-  [images.van, "Bus w serwisie"],
-  [images.tpms, "TPMS"],
-  [images.brakes, "Hamulce"],
+  [images.smoke, "Układ wydechowy i DPF"],
+  [images.van, "Auto dostawcze"],
+  [images.tpms, "Serwis opon i TPMS"],
+  [images.brakes, "Naprawa mechaniczna"],
   [images.seat, "Serwis okresowy"],
-  [images.balance, "Wyważanie"],
-  [images.iveco, "Iveco"],
-  [images.clutch, "Sprzęgło"],
-  [images.waterPump, "Pompa wody"],
+  [images.balance, "Wymiana i wyważanie"],
+  [images.iveco, "Nowoczesny warsztat"],
+  [images.clutch, "Naprawa podzespołów"],
+  [images.waterPump, "Pod maską"],
   [images.wheelDamage, "Uszkodzone koło"]
 ] as const;

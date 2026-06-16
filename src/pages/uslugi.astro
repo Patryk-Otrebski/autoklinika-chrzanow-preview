@@ -4,24 +4,41 @@ import PageHero from "../components/PageHero.astro";
 import SectionHead from "../components/SectionHead.astro";
 import ServiceCards from "../components/ServiceCards.astro";
 import QuickQuote from "../components/QuickQuote.astro";
-import { images } from "../data/site";
+import { extras, images } from "../data/site";
 ---
 
-<BaseLayout title="Usługi - AutoKlinika Chrzanów" description="Mechanika, opony, DPF, przechowalnia i auta dostawcze w AutoKlinika Chrzanów." active="services">
-  <PageHero kicker="Usługi" title="Jedna decyzja: co dzieje się z autem?" lead="Zamiast ściany tekstu: wybierz obszar, sprawdź objawy i wyślij krótkie zapytanie." image={images.seat} chips={["mechanika", "opony", "DPF", "dostawcze", "przechowalnia"]} />
+<BaseLayout title="Usługi — AutoKlinika Chrzanów" description="Mechanika, wulkanizacja, DPF, przechowalnia opon i serwis aut dostawczych. Geometria 3D, diagnostyka, klimatyzacja i więcej w AutoKlinika Chrzanów." active="services">
+  <PageHero kicker="Usługi" title="Wszystko, czego potrzebuje Twoje auto." lead="Od serwisu eksploatacyjnego po diagnostykę DPF i auta dostawcze do 3,2 m. Wybierz obszar, sprawdź objawy i wyślij krótkie zapytanie." image={images.seat} chips={["mechanika", "opony", "DPF", "dostawcze", "geometria 3D"]} />
+
   <section class="section paper">
     <div class="container">
-      <SectionHead kicker="Struktura" title="Podstrony zostają. Treść jest krótsza." copy="Każda usługa ma własny widok, ale główne informacje są skanowalne w kilkanaście sekund." />
+      <SectionHead kicker="Główne usługi" title="Pięć obszarów warsztatu" copy="Każda usługa ma osobną stronę z zakresem, objawami i odpowiedziami na częste pytania." />
       <ServiceCards />
     </div>
   </section>
+
   <section class="section">
-    <div class="container split">
-      <div class="minimal-panel dark" data-reveal>
-        <h2>Dlaczego taka struktura?</h2>
-        <p>Warsztat lokalny potrzebuje SEO i klikalnych podstron, ale użytkownik chce szybko wiedzieć: czy robicie mój problem, gdzie jesteście, kiedy można zadzwonić i jak dostać wycenę.</p>
+    <div class="container">
+      <SectionHead kicker="Dodatkowo" title="Robimy też więcej" copy="Usługi, które uzupełniają mechanikę i wulkanizację — wszystko na miejscu, bez wysyłania auta gdzie indziej." />
+      <div class="extra-grid" data-reveal-block>
+        {extras.map((item, index) => (
+          <article class="extra-card" data-reveal>
+            <span class="extra-no">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </article>
+        ))}
       </div>
-      <QuickQuote title="Nie wiesz, co wybrać?" />
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="container split">
+      <div class="minimal-panel" data-reveal>
+        <h2>Nie wiesz, której usługi potrzebujesz?</h2>
+        <p>Opisz auto i objaw — najpierw dostaniesz kierunek działania, a nie przypadkową cenę. W pilnych sprawach najszybszy jest telefon.</p>
+      </div>
+      <QuickQuote title="Zapytaj o termin" />
     </div>
   </section>
 </BaseLayout>

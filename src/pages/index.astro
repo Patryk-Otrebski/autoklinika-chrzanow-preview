@@ -7,33 +7,33 @@ import QuickQuote from "../components/QuickQuote.astro";
 import { company, images } from "../data/site";
 
 const issues = [
-  ["Kontrolka", "Check engine, DPF, TPMS"],
-  ["Stuki", "zawieszenie, hamulce"],
+  ["Kontrolka", "check engine, DPF, TPMS"],
+  ["Stuki i drgania", "zawieszenie, hamulce"],
   ["Opony", "wymiana, bicie, ciśnienie"],
   ["Spadek mocy", "diagnostyka, DPF"],
-  ["Dostawczy", "serwis auta firmowego"]
+  ["Auto dostawcze", "serwis busa do 3,2 m"]
 ];
 ---
 
-<BaseLayout title="AutoKlinika Chrzanów - nowoczesny warsztat" description="Mechanika pojazdowa, wulkanizacja, DPF i serwis aut dostawczych w Chrzanowie." active="home">
+<BaseLayout title="AutoKlinika Chrzanów — mechanika, wulkanizacja, DPF" description="Warsztat fast-fit w Chrzanowie: mechanika pojazdowa, wulkanizacja, geometria 3D, diagnostyka DPF i serwis aut dostawczych. Zaopiekujemy się Twoim samochodem." active="home">
   <section class="hero">
     <div class="hero-bg"><img src={images.hero} alt="Auto w warsztacie AutoKlinika Chrzanów" /></div>
     <div class="hero-grid"></div>
     <div class="container hero-inner">
       <div>
-        <span class="eyebrow" data-reveal>Chrzanów, ul. Śląska 64A</span>
-        <h1 data-reveal>Serwis auta bez zgadywania.</h1>
-        <p class="hero-lead" data-reveal>Mechanika, opony, DPF i auta dostawcze. Krótka diagnoza, jasny zakres, szybki kontakt.</p>
+        <span class="eyebrow" data-reveal>Warsztat fast-fit · Chrzanów</span>
+        <h1 data-reveal>Serwis auta <em>bez zgadywania.</em></h1>
+        <p class="hero-lead" data-reveal>Mechanika, wulkanizacja, DPF i auta dostawcze do 3,2 m. Trafna diagnoza, jasny zakres, krótkie terminy.</p>
         <div class="hero-actions" data-reveal>
           <a class="btn btn-red" href="kontakt.html"><CalendarCheck aria-hidden="true" /> Umów wizytę</a>
           <a class="btn btn-light" href="uzyskaj-wycene.html"><Sparkles aria-hidden="true" /> Uzyskaj wycenę</a>
-          <a class="btn btn-ghost" href={`tel:${company.phoneHref}`}><PhoneCall aria-hidden="true" /> Zadzwoń teraz</a>
+          <a class="btn btn-ghost" href={`tel:${company.phoneHref}`}><PhoneCall aria-hidden="true" /> {company.phone}</a>
         </div>
         <div class="signal-row" data-reveal>
-          <div class="signal"><strong>{company.rating}/5</strong><span>Google</span></div>
-          <div class="signal"><strong>170</strong><span>opinii</span></div>
+          <div class="signal"><strong>Fast-Fit</strong><span>stanowiska od ręki</span></div>
+          <div class="signal"><strong>3,2 m</strong><span>auta dostawcze</span></div>
           <div class="signal"><strong>3D</strong><span>geometria</span></div>
-          <div class="signal"><strong>6-17</strong><span>pon.-pt.</span></div>
+          <div class="signal"><strong>6–17</strong><span>pon.–pt.</span></div>
         </div>
       </div>
 
@@ -41,11 +41,11 @@ const issues = [
         <div class="panel-image"><img src={images.geometry} alt="Geometria 3D w AutoKlinika Chrzanów" /></div>
         <div class="panel-body">
           <h2>Najpierw objaw. Potem decyzja.</h2>
-          <p>Nie musisz znać nazwy części. Powiedz, co czujesz za kierownicą.</p>
+          <p>Nie musisz znać nazwy części — wystarczy, że powiesz, co czujesz za kierownicą.</p>
           <div class="micro-list">
             <span><b>telefon</b>{company.phone}</span>
             <span><b>adres</b>{company.addressShort}</span>
-            <span><b>sobota</b>9:00-13:00</span>
+            <span><b>sobota</b>9:00–13:00</span>
           </div>
         </div>
       </aside>
@@ -54,7 +54,7 @@ const issues = [
 
   <section class="section" data-reveal-block>
     <div class="container">
-      <SectionHead kicker="Szybki wybór" title="Co dzieje się z autem?" copy="Klient nie czyta encyklopedii. Najpierw wybiera problem, potem trafia do właściwej usługi." />
+      <SectionHead kicker="Szybki wybór" title="Co dzieje się z autem?" copy="Wybierz to, co najbardziej pasuje do objawu — przeniesiemy Cię prosto do właściwej usługi." />
       <div class="issue-grid">
         {issues.map(([title, text], index) => {
           const href = index === 0 ? "dpf.html" : index === 2 ? "serwis-opon.html" : index === 4 ? "serwis-samochodow-dostawczych.html" : "mechanika.html";
@@ -72,7 +72,7 @@ const issues = [
 
   <section class="section paper" data-reveal-block>
     <div class="container">
-      <SectionHead kicker="Usługi" title="Mniej tekstu. Więcej konkretu." copy="Najważniejsze obszary warsztatu są widoczne od razu. Szczegóły są dopiero po kliknięciu." />
+      <SectionHead kicker="Usługi" title="Pełna obsługa w jednym miejscu." copy="Od serwisu eksploatacyjnego po diagnostykę DPF i auta dostawcze. Kliknij usługę, by zobaczyć zakres i objawy." />
       <ServiceCards />
     </div>
   </section>
@@ -80,19 +80,24 @@ const issues = [
   <section class="section">
     <div class="container split">
       <div class="process-card" data-reveal>
+        <div class="process-card-top">
+          <span>Radar procesu</span>
+          <strong>Najpierw lokalizujemy objaw, potem dobieramy naprawę.</strong>
+        </div>
         <div class="process-wheel" aria-label="Proces naprawy">
-          <span>objaw</span>
-          <span>diagnoza</span>
-          <span>wycena</span>
-          <span>naprawa</span>
+          <div class="wheel-sweep" aria-hidden="true"></div>
+          <span class="process-node process-node--repair">naprawa</span>
+          <span class="process-node process-node--symptom">objaw</span>
+          <span class="process-node process-node--diagnosis">diagnoza</span>
+          <span class="process-node process-node--quote">wycena</span>
         </div>
       </div>
       <div class="stack" data-reveal-block>
-        <SectionHead kicker="Proces" title="4 kroki zamiast chaosu" copy="Tak wygląda historia wizyty bez marketingowego lania wody." />
+        <SectionHead kicker="Proces" title="Cztery kroki, zero chaosu" copy="Tak wygląda każda wizyta — od objawu do auta gotowego na drogę." />
         <div class="step" data-reveal><b>1</b><div><h3>Opisz objaw</h3><p>Kontrolka, dźwięk, drgania, spadek mocy albo problem z oponą.</p></div></div>
         <div class="step" data-reveal><b>2</b><div><h3>Sprawdzamy przyczynę</h3><p>Diagnostyka komputerowa, kontrola mechaniczna, pomiar lub test.</p></div></div>
-        <div class="step" data-reveal><b>3</b><div><h3>Ustalamy zakres</h3><p>Klient dostaje konkretną propozycję, nie listę przypadkowych części.</p></div></div>
-        <div class="step" data-reveal><b>4</b><div><h3>Auto wraca na drogę</h3><p>Mechanika, opony lub DPF zakończone kontrolą efektu.</p></div></div>
+        <div class="step" data-reveal><b>3</b><div><h3>Ustalamy zakres</h3><p>Dostajesz konkretną propozycję, a nie listę przypadkowych części.</p></div></div>
+        <div class="step" data-reveal><b>4</b><div><h3>Auto wraca na drogę</h3><p>Naprawę kończymy kontrolą efektu — także po geometrii czy DPF.</p></div></div>
       </div>
     </div>
   </section>
@@ -100,14 +105,14 @@ const issues = [
   <section class="section paper">
     <div class="container split">
       <div class="stack" data-reveal-block>
-        <SectionHead kicker="Dowód" title="Realny warsztat, realne auta" copy="Zdjęcia nie są stockowe. To galeria prac AutoKliniki." />
+        <SectionHead kicker="Dowód" title="Realny warsztat, realne auta" copy="Zdjęcia z naszego warsztatu — sprzęt, zaplecze i prace, które wykonujemy na co dzień." />
         <div class="bullet-grid">
           <div class="bullet" data-reveal>geometria zawieszenia 3D</div>
           <div class="bullet" data-reveal>wulkanizacja i TPMS</div>
           <div class="bullet" data-reveal>serwis busów do 3,2 m</div>
           <div class="bullet" data-reveal>diagnostyka DPF i silnika</div>
         </div>
-        <a class="btn btn-red" style="width:max-content" href="galeria.html">Zobacz galerię</a>
+        <a class="btn btn-red" style="width:max-content" href="galeria.html">Zobacz galerię <ArrowRight aria-hidden="true" /></a>
       </div>
       <QuickQuote title="Masz objaw?" compact />
     </div>
