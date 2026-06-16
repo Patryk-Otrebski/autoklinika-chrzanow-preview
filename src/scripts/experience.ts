@@ -25,18 +25,25 @@ window.addEventListener("scroll", onScroll, { passive: true });
 
 function initMenu() {
   const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
-  toggle?.addEventListener("click", () => {
-    document.body.classList.toggle("menu-open");
-    const open = document.body.classList.contains("menu-open");
-    toggle.setAttribute("aria-label", open ? "Zamknij menu" : "Otwórz menu");
+  if (toggle && toggle.dataset.menuReady !== "true") {
+    toggle.dataset.menuReady = "true";
+    toggle.addEventListener("click", () => {
+      document.body.classList.toggle("menu-open");
+      const open = document.body.classList.contains("menu-open");
+      toggle.setAttribute("aria-label", open ? "Zamknij menu" : "Otwórz menu");
+    });
+  }
+  document.querySelectorAll<HTMLElement>(".nav a").forEach((link) => {
+    if (link.dataset.menuLinkReady === "true") return;
+    link.dataset.menuLinkReady = "true";
+    link.addEventListener("click", () => document.body.classList.remove("menu-open"));
   });
-  document.querySelectorAll(".nav a").forEach((link) =>
-    link.addEventListener("click", () => document.body.classList.remove("menu-open"))
-  );
 }
 
 function initForms() {
   document.querySelectorAll<HTMLFormElement>("[data-form]").forEach((form) => {
+    if (form.dataset.formReady === "true") return;
+    form.dataset.formReady = "true";
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       form.querySelector<HTMLElement>("[data-form-status]")?.classList.add("visible");
@@ -66,73 +73,6 @@ function initScrollTop() {
     }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-}
-
-/* ---- Radar: one clock drives sweep angle and hit state ---- */
-const RADAR_DURATION = 5500;
-const RADAR_HIT_COOLDOWN = 850;
-const RADAR_PING_MS = 240;
-
-function signedAngleDelta(current: number, target: number) {
-  return ((target - current + 540) % 360) - 180;
-}
-
-function initRadars() {
-  if (reduceMotion()) return;
-
-  document.querySelectorAll<HTMLElement>(".process-wheel").forEach((wheel) => {
-    if (wheel.dataset.radarReady === "true") return;
-
-    const nodes = Array.from(wheel.querySelectorAll<HTMLElement>(".process-node"));
-    if (!nodes.length) return;
-
-    wheel.dataset.radarReady = "true";
-    const lastHits = new WeakMap<HTMLElement, number>();
-    const lastDeltas = new WeakMap<HTMLElement, number>();
-    const start = performance.now();
-
-    const ping = (node: HTMLElement, now: number) => {
-      const lastHit = lastHits.get(node) ?? -Infinity;
-      if (now - lastHit < RADAR_HIT_COOLDOWN) return;
-
-      lastHits.set(node, now);
-      node.classList.remove("is-detected");
-      void node.offsetWidth;
-      node.classList.add("is-detected");
-      window.setTimeout(() => node.classList.remove("is-detected"), RADAR_PING_MS);
-    };
-
-    const tick = (now: number) => {
-      if (!document.documentElement.contains(wheel)) return;
-
-      const angle = (((now - start) % RADAR_DURATION) / RADAR_DURATION) * 360;
-      wheel.style.setProperty("--radar-angle", `${angle.toFixed(2)}deg`);
-
-      const wheelRect = wheel.getBoundingClientRect();
-      const centerX = wheelRect.left + wheelRect.width / 2;
-      const centerY = wheelRect.top + wheelRect.height / 2;
-
-      nodes.forEach((node) => {
-        const nodeRect = node.getBoundingClientRect();
-        const nodeX = nodeRect.left + nodeRect.width / 2;
-        const nodeY = nodeRect.top + nodeRect.height / 2;
-        const nodeAngle = (Math.atan2(nodeY - centerY, nodeX - centerX) * 180) / Math.PI;
-        const normalizedNodeAngle = (nodeAngle + 360) % 360;
-        const delta = signedAngleDelta(angle, normalizedNodeAngle);
-        const previousDelta = lastDeltas.get(node);
-
-        if (previousDelta !== undefined && previousDelta >= 0 && delta < 0) {
-          ping(node, now);
-        }
-
-        lastDeltas.set(node, delta);
-      });
-
-      requestAnimationFrame(tick);
-    };
-
-    requestAnimationFrame(tick);
   });
 }
 
@@ -169,9 +109,13 @@ function setup() {
   initMenu();
   initForms();
   initScrollTop();
-  initRadars();
   initReveals();
 }
 
 // Fires on initial load and after every view transition (Astro ClientRouter).
 document.addEventListener("astro:page-load", setup);
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", setup, { once: true });
+} else {
+  setup();
+}
