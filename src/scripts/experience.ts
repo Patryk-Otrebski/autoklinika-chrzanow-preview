@@ -3,8 +3,9 @@ import Lenis from "lenis";
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---- Smooth scroll (szybki, snappy) — inicjalizowany raz ---- */
+const canSmoothScroll = !reduceMotion() && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 let lenis: Lenis | null = null;
-if (!reduceMotion()) {
+if (canSmoothScroll) {
   lenis = new Lenis({ lerp: 0.16, wheelMultiplier: 1.05, smoothWheel: true });
   const raf = (time: number) => {
     lenis!.raf(time);

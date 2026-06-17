@@ -17,7 +17,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const img = (file: string) => `${base}/img/${file}`;
 
 export const images = {
-  hero: img("hero-vw.webp"),
+  hero: img("hero-red.jpg"),
   bmw: img("diagnostics.jpg"),
   geometry: img("geometry.jpg"),
   smoke: img("exhaust.jpg"),
